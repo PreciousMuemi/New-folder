@@ -5,6 +5,7 @@
 ## Quick Test Steps
 
 ### 1. Health Check
+
 ```powershell
 curl http://127.0.0.1:5000/api/health
 ```
@@ -14,6 +15,7 @@ Expected: `{"message":"M-Pesa Payment Gateway is running","status":"ok"}`
 ---
 
 ### 2. Register a Tenant
+
 ```powershell
 curl -X POST http://127.0.0.1:5000/api/auth/register `
   -H "Content-Type: application/json" `
@@ -32,6 +34,7 @@ Expected: `{"message":"User registered successfully","user_id":1,"username":"ten
 ---
 
 ### 3. Login
+
 ```powershell
 curl -X POST http://127.0.0.1:5000/api/auth/login `
   -H "Content-Type: application/json" `
@@ -44,6 +47,7 @@ curl -X POST http://127.0.0.1:5000/api/auth/login `
 Expected: You'll get an `access_token`. **SAVE THIS TOKEN!**
 
 Example response:
+
 ```json
 {
   "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -59,6 +63,7 @@ Example response:
 ---
 
 ### 4. Create a Property (Optional)
+
 ```powershell
 $token = "YOUR_ACCESS_TOKEN_HERE"
 
@@ -78,6 +83,7 @@ curl -X POST http://127.0.0.1:5000/api/properties/ `
 ---
 
 ### 5. Initiate M-Pesa Payment (STK Push) 🚀
+
 ```powershell
 $token = "YOUR_ACCESS_TOKEN_HERE"
 
@@ -96,6 +102,7 @@ curl -X POST http://127.0.0.1:5000/api/payments/initiate `
 **Test PIN:** 1234
 
 **Expected Response:**
+
 ```json
 {
   "success": true,
@@ -110,6 +117,7 @@ curl -X POST http://127.0.0.1:5000/api/payments/initiate `
 ---
 
 ### 6. Check Payment History
+
 ```powershell
 $token = "YOUR_ACCESS_TOKEN_HERE"
 
@@ -120,6 +128,7 @@ curl -X GET "http://127.0.0.1:5000/api/payments/tenant/1/history" `
 ---
 
 ### 7. View Payment Details
+
 ```powershell
 $token = "YOUR_ACCESS_TOKEN_HERE"
 
@@ -143,6 +152,7 @@ Import these as a Postman collection:
 ## Important Notes
 
 ### ⚠️ Callback URL Issue
+
 Your current callback URL is `http://localhost:5000` which **M-Pesa cannot reach**.
 
 **For full testing (receiving payment confirmations):**
@@ -163,19 +173,23 @@ Now M-Pesa can send callbacks to: `https://abc123.ngrok.io/api/payments/callback
 ## Troubleshooting
 
 ### Error: "Failed to get access token"
+
 - Check your Daraja credentials in `.env`
 - Verify you're using sandbox URL: `https://sandbox.safaricom.co.ke`
 
 ### Error: "Tenant not found"
+
 - Make sure you registered a user first
 - The first registered tenant has `tenant_id = 1`
 
 ### STK push not received
+
 - Verify phone number format: `254708374149` (sandbox test)
 - Check Daraja API is responding (not down)
 - For sandbox, use test credentials only
 
 ### "Invalid token" errors
+
 - Token expires after 24 hours
 - Login again to get a new token
 
@@ -184,6 +198,7 @@ Now M-Pesa can send callbacks to: `https://abc123.ngrok.io/api/payments/callback
 ## Admin Endpoints
 
 ### Verify Payment (Admin only)
+
 First, register an admin user with `"role": "admin"`, then:
 
 ```powershell
@@ -194,12 +209,14 @@ curl -X POST http://127.0.0.1:5000/api/admin/verify-payment/1 `
 ```
 
 ### Get Payment Summary
+
 ```powershell
 curl -X GET http://127.0.0.1:5000/api/admin/payment-summary `
   -H "Authorization: Bearer $token"
 ```
 
 ### Get Unverified Payments
+
 ```powershell
 curl -X GET http://127.0.0.1:5000/api/admin/unverified-payments `
   -H "Authorization: Bearer $token"

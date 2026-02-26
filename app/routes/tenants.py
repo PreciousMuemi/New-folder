@@ -11,7 +11,7 @@ bp = Blueprint('tenants', __name__, url_prefix='/api/tenants')
 def get_tenants():
     """Get all tenants (admin only)"""
     try:
-        user_id = get_jwt_identity()
+        user_id = int(get_jwt_identity())
         # Should verify user is admin
         
         page = request.args.get('page', 1, type=int)

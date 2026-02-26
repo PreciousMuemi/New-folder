@@ -15,7 +15,7 @@ daraja = DarajaService()
 def initiate_payment():
     """Initiate M-Pesa STK push payment"""
     try:
-        user_id = get_jwt_identity()
+        user_id = int(get_jwt_identity())
         data = request.get_json()
         
         if not data or not data.get('tenant_id') or not data.get('amount') or not data.get('month'):

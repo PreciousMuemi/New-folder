@@ -12,7 +12,7 @@ bp = Blueprint('admin', __name__, url_prefix='/api/admin')
 def verify_payment(payment_id):
     """Admin verifies a completed payment"""
     try:
-        user_id = get_jwt_identity()
+        user_id = int(get_jwt_identity())
         user = User.query.get(user_id)
         
         # Check if user is admin
@@ -44,7 +44,7 @@ def verify_payment(payment_id):
 def get_payment_summary():
     """Get payment summary statistics"""
     try:
-        user_id = get_jwt_identity()
+        user_id = int(get_jwt_identity())
         user = User.query.get(user_id)
         
         if user.role != 'admin':
@@ -74,7 +74,7 @@ def get_payment_summary():
 def get_unverified_payments():
     """Get all unverified payments"""
     try:
-        user_id = get_jwt_identity()
+        user_id = int(get_jwt_identity())
         user = User.query.get(user_id)
         
         if user.role != 'admin':
@@ -145,7 +145,7 @@ def get_notifications():
 def bulk_verify_payments():
     """Bulk verify multiple payments"""
     try:
-        user_id = get_jwt_identity()
+        user_id = int(get_jwt_identity())
         user = User.query.get(user_id)
         
         if user.role != 'admin':

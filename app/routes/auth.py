@@ -70,7 +70,7 @@ def login():
             return jsonify({'error': 'User account is inactive'}), 403
         
         # Create access token
-        access_token = create_access_token(identity=user.id)
+        access_token = create_access_token(identity=str(user.id))
         
         return jsonify({
             'access_token': access_token,
@@ -90,7 +90,7 @@ def login():
 def get_current_user():
     """Get current logged-in user details"""
     try:
-        user_id = get_jwt_identity()
+        user_id = int(get_jwt_identity())
         user = User.query.get(user_id)
         
         if not user:
@@ -112,7 +112,7 @@ def get_current_user():
 def change_password():
     """Change user password"""
     try:
-        user_id = get_jwt_identity()
+        user_id = int(get_jwt_identity())
         data = request.get_json()
         
         if not data or not data.get('old_password') or not data.get('new_password'):
